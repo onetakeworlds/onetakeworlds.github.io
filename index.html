@@ -83,7 +83,7 @@ dl div{grid-template-columns:190px 1fr;gap:20px}}
 <footer><div class="wrap">One Take Worlds on <a href="https://www.youtube.com/@onetakeworlds" data-e="yt">YouTube</a> and <a href="https://www.instagram.com/onetakeworlds/" data-e="ig">Instagram</a>. This page counts visits and clicks per link. It doesn’t use cookies or store who you are.</div></footer>
 <script src="config.js"></script>
 <script>
-const q = new URLSearchParams(location.search), from = (q.get('v') || location.search.slice(1).split('&')[0].replace(/=.*/, '') || 'direct').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'direct';
+const q = new URLSearchParams(location.search), from = (q.get('v') || (/^\?[\w-]+$/.test(location.search) ? location.search.slice(1) : '') || (q.has('fbclid') || q.has('igsh') ? 'instagram-or-facebook' : 'direct')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'direct';
 const hit = (e, x = '') => { if (!SITE.track) return; const u = SITE.track + '?' + new URLSearchParams({ e, v: from, x, m: matchMedia('(max-width:819px)').matches ? 'phone' : 'desktop' }); try { fetch(u, { mode: 'no-cors', keepalive: true }); } catch {} };
 const get = document.getElementById('get');
 if (SITE.buy) { const u = new URL(SITE.buy); u.searchParams.set('utm_source', 'onetakeworlds'); u.searchParams.set('utm_campaign', from); get.href = u; document.getElementById('price').textContent = SITE.price || ''; document.getElementById('note').textContent = SITE.note || ''; }
