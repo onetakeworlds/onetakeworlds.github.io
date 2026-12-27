@@ -90,6 +90,8 @@ if (SITE.buy) { const u = new URL(SITE.buy); u.searchParams.set('utm_source', 'o
 else { get.setAttribute('aria-disabled', 'true'); get.textContent = 'Opening soon'; get.removeAttribute('href'); document.getElementById('note').textContent = 'Follow One Take Worlds and you’ll see it the day it opens.'; }
 document.getElementById('reel').innerHTML = SITE.films.map((f) => `<a href="https://youtube.com/shorts/${f.id}" data-e="film" data-x="${f.id}"><img src="a/${f.img}" alt="" loading="lazy" width="540" height="960"><span>${f.name}</span></a>`).join('');
 addEventListener('click', (ev) => { const a = ev.target.closest('a[data-e]'); if (a && a.href) hit(a.dataset.e, a.dataset.x || ''); }, true);
-hit('visit', document.referrer ? new URL(document.referrer).hostname.slice(0, 40) : '');
+// link checkers open the page the moment a link is posted: skip them, and count a visit only once someone has had it on screen for two seconds
+const ref = document.referrer ? new URL(document.referrer).hostname.slice(0, 40) : '', robot = navigator.webdriver || ref === 'docs.google.com' || /bot|crawl|spider|headless|externalhit|preview/i.test(navigator.userAgent);
+let seen = 0; const tick = setInterval(() => { if (document.visibilityState === 'visible' && ++seen >= 4) { clearInterval(tick); if (!robot) hit('visit', ref); } }, 500);
 </script>
 </html>
